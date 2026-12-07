@@ -4,7 +4,6 @@
 
 🔗 **[Apri il tool](https://infingardo.github.io/calcolatore-p53/)**
 
-📖 **[Scarica "p53 for dummies" (PDF)](https://github.com/Infingardo/p53/blob/main/p53%20for%20dummies.pdf)** — Manuale pratico per patologi (Bianchi F, 2025)
 
 ---
 
@@ -119,7 +118,7 @@ Tool **standalone**, nessuna dipendenza esterna, funziona **offline**.
 
 ## 📚 Bibliografia essenziale
 
-- **Bianchi F.** p53 for dummies. Manuale pratico per patologi. 2025 [[PDF](https://github.com/Infingardo/p53/blob/main/p53%20for%20dummies.pdf)]
+- **Bianchi F.** p53 for dummies. Manuale pratico per patologi. 2025
 - **Fassan M, et al.** p53 and Ki67 expression profiles identify clinically relevant gastric dysplasia. *Mod Pathol* 2014;27:1409-1417
 - **Köbel M, et al.** Interpretation of P53 Immunohistochemistry in Endometrial Carcinomas: Toward Increased Reproducibility. *Int J Gynecol Pathol* 2019;38:S123-S131
 - **Vermij L, et al.** p53 immunohistochemistry in endometrial cancer: clinical and molecular correlates in the PORTEC-3 trial. *Mod Pathol* 2022;35:1475-1483
