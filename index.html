@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>p53 IHC Helper - Quando richiederla e come interpretarla v2.4.3</title>
+<title>p53 IHC Helper - Quando richiederla e come interpretarla v2.4.4</title>
 <style>
   :root { 
     --pad: 16px; --radius: 12px; --maxw: 900px; 
@@ -151,7 +151,7 @@
     <div class="card">
       <div class="card-header">
         <h1>p53 IHC Helper - Quando richiederla e come interpretarla</h1>
-        <p class="subtitle">Tool diagnostico per patologi • v2.4.3 "p53 for dummies edition" con Ki67</p>
+        <p class="subtitle">Tool diagnostico per patologi • v2.4.4 "p53 for dummies edition" con Ki67</p>
       </div>
       <div class="alert alert-info">
         <strong>Uso:</strong> Supporto decisionale per richiesta p53 in displasia epiteliale + interpretazione risultati con cutoff operativi organo-specifici. Basato su <strong>"p53 for dummies"</strong> (<a href="https://github.com/Infingardo/p53/blob/main/p53%20for%20dummies.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Bianchi 2025</a>) e letteratura validata (WHO 2022, Fassan 2014, Köbel 2019).
@@ -279,10 +279,11 @@
 
         <div class="form-group">
           <label>Distribuzione della positività</label>
-          <select id="int-distribution">
+          <select id="int-distribution" onchange="validateSpecialPatterns()">
             <option value="mosaic">Mosaico sparse (hallmark wild-type)</option>
             <option value="focal">Focale (alcune aree positive)</option>
             <option value="diffuse" selected>Diffuso uniforme (tutta la lesione)</option>
+            <option value="subclonal">Subclonale (area ben delimitata con pattern anomalo, netto stacco dal resto)</option>
           </select>
         </div>
 
@@ -467,14 +468,13 @@
         <h3>Quando fare la p53 - Decision matrix</h3>
         <div class="alert alert-info" style="margin-bottom: 16px;">
           <strong>⚠️ Scope di questo tool:</strong> DISPLASIE epiteliali (stomaco, colon, vescica, esofago, laringe).<br>
-          Per <strong>carcinomi sierosi</strong> (ovaio/endometrio) e <strong>gliomi IDH-wt</strong>, p53 è sempre obbligatorio ma utilizza pattern/cutoff diversi. Vedi Köbel 2019 (sierosi: &gt;95% mutati, pattern OE/null) e WHO CNS 2021 (gliomi: p53 prognostico + IDH/ATRX).
+          Per i <strong>carcinomi sierosi</strong> (ovaio/endometrio) p53 è sempre indicata ma utilizza pattern/cutoff diversi. Vedi Köbel 2019 (sierosi: &gt;95% mutati, pattern OE/null).
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 20px 0;">
           <div class="alert alert-success">
             <h4 style="margin-top: 0;">🟢 SEMPRE indicata (fuori scope tool)</h4>
             <ul style="margin: 8px 0; padding-left: 20px;">
               <li>Carcinomi sierosi (ovaio/endometrio) - &gt;95% mutati</li>
-              <li>Gliomi IDH-wt alto grado (prognostico)</li>
             </ul>
           </div>
           <div class="alert alert-success">
@@ -526,10 +526,10 @@
           <strong>Soluzione:</strong> Data la biopsia rispetto ai trattamenti
         </div>
         <div class="trap-box">
-          <div class="trap-title">4. Pattern mosaico (artefatti)</div>
+          <div class="trap-title">4. Mosaico vs area subclonale</div>
           <strong>Scenario:</strong> Alternanza aree positive/negative<br>
-          <strong>Interpretazione:</strong> Spesso wild-type con artefatti di fissazione<br>
-          <strong>Soluzione:</strong> Concentrati sulle aree meglio conservate
+          <strong>Interpretazione:</strong> Mosaico eterogeneo (nuclei sparsi, intensità variabile) = wild-type. Un'<strong>area ben delimitata</strong> con pattern anomalo (over-expression o null) è invece un pattern <strong>subclonale</strong>, non un artefatto (Vermij 2022)<br>
+          <strong>Soluzione:</strong> Escludi prima gli artefatti di fissazione (aree mal conservate); se l'area anomala è netta, seleziona "Subclonale" nella distribuzione
         </div>
         <div class="trap-box">
           <div class="trap-title">5. Cellule apoptotiche</div>
@@ -582,7 +582,7 @@
         <div class="alert alert-danger">
           <strong>🟣 Citoplasmatico (raro)</strong><br>
           • Pattern: Positività citoplasmatica prevalente ± staining nucleare variabile di simile intensità<br>
-          • Meccanismo: Mutazioni NES o esoni 9-10 (sequestro citoplasmatico)<br>
+          • Meccanismo (ipotesi): mutazioni del segnale di localizzazione nucleare (NLS, aa 291–324) o del dominio di oligomerizzazione (aa 325–356) (Osakabe 2025)<br>
           • Significato: Equivale a mutazione funzionale — pattern aberrante di supporto per displasia nel contesto morfologico<br>
           • ⚠️ Non confondere con: artefatti (granulari) o colorazione aspecifica<br>
           • Prevalenza: Raro nei carcinomi endometriali (~1%, Köbel 2019), dati scarsi per displasie. Il pattern classico può accompagnarsi a variabile staining nucleare di simile intensità (non necessariamente zero assoluto)
@@ -602,12 +602,10 @@
           <strong>Definizione:</strong> Mancata corrispondenza tra pattern IHC e status molecolare TP53
           <br><br>
           <strong>Frequenze per sede (principalmente da studi su CARCINOMI):</strong><br>
-          • Endometrio (carcinoma): 8-12% (PORTEC-3 trial, Vermij 2022)<br>
-          • Colon-retto (carcinoma): 9-15% (Osakabe 2025)<br>
-          • Ovaio sieroso (carcinoma): 5-10%<br>
-          • Polmone (carcinoma): 12-18%<br>
+          • Endometrio (carcinoma): ~9% (concordanza IHC/NGS 90,7% su 408 casi; PORTEC-3, Vermij 2022)<br>
+          • Colon-retto (carcinoma MSS): ~9% (concordanza 84/92 = 91,3%; Osakabe 2025)<br>
           <br>
-          <strong>⚠️ Nota CRITICA:</strong> I dati sopra derivano da carcinomi. La discordanza nelle <strong>displasie epiteliali</strong> è probabilmente <strong>MINORE</strong> (~5% o meno), ma dati robusti scarseggiano.<br>
+          <strong>⚠️ Nota CRITICA:</strong> I dati sopra derivano da carcinomi. Per le <strong>displasie epiteliali</strong> non sono disponibili dati di discordanza affidabili.<br>
           <br>
           <strong>✓ Strategia:</strong> Pattern p53 dubbio + Clinica incongruente → <strong>Considera NGS TP53</strong> per conferma molecolare
         </div>
@@ -615,12 +613,7 @@
         <h3>🤖 AI e p53: il futuro (2025)</h3>
         <div class="alert alert-info">
           <strong>Stato dell'arte:</strong><br>
-          • CNN predicono pattern p53 da H&amp;E con accuratezza riportata &gt;85-90% (Ma 2023, Kobayashi 2022)<br>
-          • Alcuni sistemi commerciali offrono scoring p53 assistito (Visiopharm, Ventana); validazione regolatoria in corso<br>
-          • Drug discovery: AI identifica composti per riattivare mutanti specifici (es. Y220C)<br>
-          <br>
-          <strong>Vantaggi:</strong> Standardizzazione, efficienza, riduzione variabilità inter-osservatore<br>
-          <strong>Limitazioni:</strong> Costo implementazione, training su dataset ampi, validazione clinica incompleta
+          • Una CNN ha predetto da H&amp;E la colorazione p53 delle ghiandole in neoplasie associate a colite ulcerosa con accuratezza 0,86–0,91 (Noguchi 2022; 12 pazienti, non validata esternamente)
         </div>
 
         <h3>Bibliografia essenziale</h3>
@@ -634,8 +627,8 @@
           <li><strong>WHO Classification of Tumours Editorial Board.</strong> Central Nervous System Tumours. 5th ed. Lyon: IARC, 2021</li>
           <li><strong>Rugge M, et al.</strong> MAPS II: Management of precancerous conditions and lesions in the stomach. <em>Gut</em> 2019;68:1743-1752</li>
           <li><strong>de Haan LM, et al.</strong> Real-world routine diagnostic molecular analysis for TP53 mutational status is recommended over p53 immunohistochemistry in B-cell lymphomas. <em>Virchows Arch</em> 2024;485:643-654</li>
-          <li><strong>Ma Y, et al.</strong> Artificial intelligence in diagnostic pathology. <em>Diagn Pathol</em> 2023;18:109</li>
-          <li><strong>Kobayashi S, et al.</strong> Artificial Intelligence Program to Predict p53 Mutations in Ulcerative Colitis-Associated Cancer or Dysplasia. <em>Am J Pathol</em> 2022;192:1121-1129</li>
+          <li><strong>Shafi S, Parwani AV.</strong> Artificial intelligence in diagnostic pathology. <em>Diagn Pathol</em> 2023;18:109 [<em>rassegna generale, non specifica per p53</em>]</li>
+          <li><strong>Noguchi T, et al.</strong> Artificial Intelligence Program to Predict p53 Mutations in Ulcerative Colitis-Associated Cancer or Dysplasia. <em>Inflamm Bowel Dis</em> 2022;28:1072-1080</li>
         </ul>
       </div>
     </div>
@@ -644,7 +637,7 @@
 
   <!-- Footer -->
   <div class="footer">
-    <p><strong>p53 IHC Helper v2.4.3 "p53 for dummies edition"</strong></p>
+    <p><strong>p53 IHC Helper v2.4.4 "p53 for dummies edition"</strong></p>
     <p>Tool diagnostico per patologi</p>
     <p>Sviluppato da <strong>Filippo Bianchi</strong> (SC Anatomia Patologica, ASST Fatebenefratelli-Sacco, Milano)</p>
     <p>Basato su <strong>"p53 for dummies"</strong> (<a href="https://github.com/Infingardo/p53/blob/main/p53%20for%20dummies.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Bianchi 2025</a>) e letteratura validata (WHO 2022, Fassan 2014, Köbel 2019, Osakabe 2025)</p>
@@ -710,8 +703,12 @@ function validateSpecialPatterns() {
   const special = document.getElementById('int-special').value;
   const percent = parseInt(document.getElementById('int-percent').value);
   const warningDiv = document.getElementById('special-warning');
+  const distribution = document.getElementById('int-distribution').value;
   let warning = '';
-  if (special === 'null' && percent > 5) {
+  if (distribution === 'subclonal') {
+    // v2.4.4: con area subclonale la % è dell'intera lesione; il pattern si valuta nell'area anomala
+    warning = 'ℹ️ Distribuzione subclonale: la % si riferisce all\'intera lesione e non classifica l\'area anomala. Il pattern speciale (null/citoplasmatico) va valutato nell\'area anomala.';
+  } else if (special === 'null' && percent > 5) {
     warning = '⚠️ Pattern NULL = 0% nuclei positivi. Hai impostato ' + percent + '%. Correggi % a 0-5% oppure seleziona "Nessuno" come pattern speciale.';
   } else if (special === 'cytoplasmic' && percent > 20) {
     // FIX v2.4.0: soglia alzata a 20% (da 10%) per catturare pattern citoplasmatico
@@ -952,8 +949,34 @@ function analyzeInterpretation() {
 
   let pattern, badge, badgeLabel, interpretation, confidence, reportText;
 
+  // ---- Pattern subclonale (v2.4.4): mai wild-type ----
+  // Area ben delimitata con pattern anomalo accanto a pattern wild-type. La % sull'intera lesione
+  // non si applica: l'esito è sempre equivoco/aberrante focale, mai WT (indicazione di Filippo, 2026-12-07;
+  // pattern descritto in Vermij 2022, carcinoma endometriale).
+  if (distribution === 'subclonal') {
+    const areaType = special === 'null' ? 'null (assenza completa di espressione nucleare)'
+      : special === 'cytoplasmic' ? 'citoplasmatico'
+      : 'da valutare (over-expression, null o citoplasmatico)';
+    const controlNote = (special === 'null' && control !== 'strong')
+      ? '<br>⚠️ <strong>Controllo interno non forte:</strong> un\'area null non è valutabile senza controllo interno valido — verificare o ripetere.'
+      : '';
+    const nullUnverifiable = (special === 'null' && control !== 'strong');
+    pattern = 'subclonal'; badge = 'mild';
+    badgeLabel = nullUnverifiable ? 'SUBCLONALE — area null non valutabile (controllo interno)'
+      : special === 'rim' ? 'SUBCLONALE — pattern equivoco (area da caratterizzare)'
+      : 'SUBCLONALE — area aberrante (equivoco)';
+    interpretation = `<strong>Pattern SUBCLONALE</strong><br>
+      Area ben delimitata con pattern anomalo ${areaType}, accanto a pattern wild-type.<br>
+      <strong>Non interpretare come wild-type</strong> e non usare la % sull'intera lesione: valuta il pattern nell'area anomala con i criteri usuali (over-expression / null / citoplasmatico).<br>
+      <strong>Azione:</strong> correla strettamente con la morfologia EE dell'area; considera NGS TP53 mirato sull'area anomala.${controlNote}<br><br>
+      <em>Pattern descritto soprattutto nei carcinomi endometriali (Vermij 2022: 27/131 casi p53 anomali, spesso POLE/MMRd); nelle displasie epiteliali i dati sono scarsi.</em>`;
+    confidence = nullUnverifiable ? 20 : 50;
+    reportText = nullUnverifiable
+      ? `p53: Pattern subclonale con area priva di espressione nucleare, accanto a pattern wild-type. Controllo interno non forte: l'area null non è valutabile — verificare o ripetere la colorazione. Non interpretabile come wild-type. Interpretazione non sostitutiva della morfologia H&E.`
+      : `p53: Pattern subclonale — area ben delimitata con pattern anomalo ${areaType} accanto a pattern wild-type. Non interpretabile come wild-type: pattern equivoco/aberrante focale. Correlare con la morfologia dell'area; considerare NGS TP53 mirato. Interpretazione non sostitutiva della morfologia H&E.`;
+  }
   // ---- Pattern speciali ----
-  if (special === 'null' && percent > 5) {
+  else if (special === 'null' && percent > 5) {
     pattern = 'ni'; badge = 'ni'; badgeLabel = 'NON INTERPRETABILE';
     interpretation = `<strong>⚠️ DATI INCONGRUENTI</strong><br>
       Hai selezionato pattern NULL ma % nuclei positivi = ${percent}%.<br>
@@ -1000,7 +1023,7 @@ function analyzeInterpretation() {
     pattern = 'cyto'; badge = 'null'; badgeLabel = 'ABERRANT — Cyto';
     interpretation = `<strong>Pattern CITOPLASMATICO ABERRANTE (raro)</strong><br>
       Sequestro citoplasmatico con nuclei negativi o staining nucleare variabile di simile intensità (${percent}%).<br>
-      <strong>Meccanismo:</strong> Mutazioni NES o esoni 9-10.<br>
+      <strong>Meccanismo (ipotesi):</strong> mutazioni del segnale di localizzazione nucleare (NLS) o del dominio di oligomerizzazione (Osakabe 2025).<br>
       <strong>Significato clinico:</strong> Equivale a mutazione funzionale TP53.<br>
       <strong>Pattern aberrante compatibile con alterazione TP53; reperto di supporto in favore di displasia nel corretto contesto morfologico.</strong><br><br>
       ⚠️ <strong>Non confondere con:</strong> artefatti (granulari), colorazione aspecifica, cross-reazioni.<br>
@@ -1165,20 +1188,20 @@ function analyzeInterpretation() {
 
   // ---- Note organo-specifiche ----
   let organNotes = '';
-  if ((organ === 'colon' || organ === 'colon-ibd') && percent >= 20 && percent <= 50) {
+  if ((organ === 'colon' || organ === 'colon-ibd') && percent >= 20 && percent <= 50 && pattern !== 'subclonal') {
     organNotes = '<div class="alert alert-warning"><strong>⚠️ Nota colon:</strong> Accumulo 20-50% in colon può essere dovuto a infiammazione attiva (stress cellulare) senza mutazione TP53. Verifica contesto clinico (IBD attiva?). Se IBD infiammata, ripeti dopo remissione.</div>';
   }
   if (organ === 'bladder') {
     organNotes = '<div class="alert alert-info"><strong>ℹ️ Nota vescica:</strong> p53 in vescica va interpretata nel pannello p53+CK20+CD44. OE riportata nel 40-60% delle HGD uroteliali — ma sensibilità limitata. Ki67 aggiunge poco in isolamento.</div>';
   }
-  if (organ === 'gastric' && percent >= 10 && percent <= 50) {
+  if (organ === 'gastric' && percent >= 10 && percent <= 50 && pattern !== 'subclonal') {
     organNotes = '<div class="alert alert-warning"><strong>⚠️ Nota gastrico:</strong> Zona grigia 10-50%. Se H. pylori presente, può essere accumulo da rigenerazione. Eradica e ripeti biopsia.</div>';
   }
   if (organ === 'esophagus') {
     organNotes += '<div class="alert alert-warning"><strong>⚠️ Nota Barrett:</strong> I criteri per definire un pattern anomalo in BE non sono ancora universalmente standardizzati. Usare p53 come adjunct morfologico: riduce le categorie "indefinite" e migliora la concordanza inter-patologo, ma non è autonomamente diagnostica.</div>';
   }
   if (pattern === 'mild' && (percent >= 40 && percent <= 60)) {
-    organNotes += '<div class="alert alert-info"><strong>🔬 Discordanza possibile:</strong> Pattern borderline in zona grigia. Se clinica non concorda o necessario per terapie targeted, considera <strong>NGS TP53</strong>. <em>Dati discordanza da carcinomi (8-15%); nelle displasie probabilmente minore (~5%).</em></div>';
+    organNotes += '<div class="alert alert-info"><strong>🔬 Discordanza possibile:</strong> Pattern borderline in zona grigia. Se clinica non concorda o necessario per terapie targeted, considera <strong>NGS TP53</strong>. <em>Discordanza IHC/NGS ~9% nei carcinomi (endometrio, colon-retto); nelle displasie dati non disponibili.</em></div>';
   }
 
   const markerPos = Math.max(0, Math.min(99, percent));
@@ -1189,7 +1212,7 @@ function analyzeInterpretation() {
         <span class="badge badge-${badge}" style="font-size: 1.1rem; padding: 10px 18px;">${badgeLabel}</span>
         ${renderConfidence(confidence)}
       </div>
-      <div class="cutoff-visual">
+      ${pattern === 'subclonal' ? `<div class="alert alert-warning"><strong>Cutoff non applicabile:</strong> la % sull'intera lesione (${percent}%) non classifica un'area subclonale. Valuta il pattern nell'area anomala.</div>` : `<div class="cutoff-visual">
         <h3>Cutoff ${ORGAN_NAMES[organ] || 'Colon'}</h3>
         <div class="cutoff-bar" style="${barGradient}">
           <div class="cutoff-marker" style="left: ${markerPos}%;" title="${percent}% nuclei positivi"></div>
@@ -1202,7 +1225,7 @@ function analyzeInterpretation() {
         <div style="text-align: center; margin-top: 12px; font-size: 0.9rem; color: var(--gray);">
           Il tuo risultato: <strong style="color: var(--danger);">${percent}%</strong>
         </div>
-      </div>
+      </div>`}
       <h3>Interpretazione</h3>
       <div class="alert alert-info">${interpretation}</div>
       ${morphoNote}
