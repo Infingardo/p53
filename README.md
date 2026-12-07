@@ -2,7 +2,7 @@
 
 **Tool diagnostico per supporto decisionale in displasia epiteliale — interpretazione pattern-based**
 
-🔗 **[Apri il tool](https://infingardo.github.io/calcolatore-p53/)**
+🔗 **[Apri il tool](https://infingardo.github.io/p53/)**
 
 
 ---
